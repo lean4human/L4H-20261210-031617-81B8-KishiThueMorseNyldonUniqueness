@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Equal words satisfy the weak comparison. The proper-prefix rule also applies to the empty prefix.",
+      "clause": "alphabet-and-order",
+      "conclusion": "Equality or the strict lexicographic relation implements weak lexicographic precedence.",
+      "definitions": "Bool encodes a by false and b by true. List.Lex uses the strict letter relation false before true.",
+      "dependencies": "Section 2 defines the lexicographic order, implemented on List Bool by List.Lex and equality.",
+      "hypotheses": "The fixed order a before b and the proper-prefix convention determine the comparison.",
+      "nonvacuity": "Both one-letter words belong to the alphabet, and a precedes b in the induced order.",
+      "quantifiers": "The relation applies to every pair of finite words over the fixed ordered two-letter alphabet.",
+      "scope_and_credit": "The order convention is from Section 2, page 3. Lemma 6 on page 8 uses a versus b at the first disagreement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word is excluded. Two or more nonempty words cannot concatenate to a singleton.",
+      "clause": "finite-nyldon",
+      "conclusion": "The predicate excludes precisely the recursively described decompositions. Adjacent weak order implies pairwise weak order by transitivity.",
+      "definitions": "A Nyldon word is nonempty and has no weakly sorted factorization into two or more shorter Nyldon words.",
+      "dependencies": "The shorter-length evidence supports the recursive calls. Flatten gives concatenation and lexLE gives weak order.",
+      "hypotheses": "The factor list must concatenate to the input and each member must be a shorter Nyldon word.",
+      "nonvacuity": "Both one-letter words qualify, giving the base case of recursion on word length.",
+      "quantifiers": "For each word, the excluded decomposition ranges over all finite factor lists and checks each factor.",
+      "scope_and_credit": "The recursive definition is stated in Section 2, page 3, with attribution to Grinberg.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero returns the letter a. The first index in the next half, 2^k, returns b.",
+      "clause": "thue-morse-word",
+      "conclusion": "For r below 2^k the digit sum at 2^k+r has opposite parity to that at r. Hence the length-2^k prefixes follow the paper recurrence.",
+      "definitions": "The digit-parity stream returns false for even base-two digit sum and true for odd base-two digit sum.",
+      "dependencies": "The two Boolean values and Nat.digits in base two realize the initial block and letter complement.",
+      "hypotheses": "The fixed word is one-sided and begins with a. Complement exchanges the two possible letters.",
+      "nonvacuity": "The parity rule supplies a letter at each index, and every finite prefix fits within some block.",
+      "quantifiers": "The letter index ranges over all natural numbers. The finite block recurrence starts at stage zero.",
+      "scope_and_credit": "Section 2, page 4 defines the finite blocks and the infinite Thue–Morse limit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first factor at Lean index zero is included. An empty factor is excluded at any index.",
+      "clause": "factor-membership",
+      "conclusion": "The first conjunct realizes the requirement that every factor is a finite Nyldon word.",
+      "definitions": "An infinite factor stream takes values in finite Boolean lists and isNyldon applies to each value.",
+      "dependencies": "The membership test uses the frozen recursive definition for finite Nyldon words.",
+      "hypotheses": "Membership is required for every factor of each stream, and each Nyldon factor is nonempty.",
+      "nonvacuity": "Definition 1 begins with a, b, ba and baabbaa. Theorem 3 and Lemma 9 give membership for the entire sequence.",
+      "quantifiers": "Each natural factor index is included. Lean index n corresponds to paper factor n+1.",
+      "scope_and_credit": "Section 1 describes the first form of an infinite decomposition. Theorem 3 states the Nyldon property for the witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal consecutive factors are allowed. Transitivity extends the adjacent comparisons to every earlier-to-later pair.",
+      "clause": "factor-order",
+      "conclusion": "The second conjunct states that the factor sequence is nondecreasing in the lexicographic order.",
+      "definitions": "The preceq relation is the weak list lexicographic order implemented by ThueMorseNyldon.lexLE.",
+      "dependencies": "The frozen list order supplies the same weak comparison as in Section 2 of the paper.",
+      "hypotheses": "Every adjacent pair in each full factor sequence is subject to the same fixed alphabet order.",
+      "nonvacuity": "The explicit sequence in Theorem 3 has this ordering property by Lemma 6.",
+      "quantifiers": "Each natural n contributes the order comparison from f n to f (n + 1), starting with the first pair.",
+      "scope_and_credit": "Theorem 3 verifies order for its witness. The uniqueness question applies to arbitrary sequences with this property.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The count-zero case equates two empty lists. Every subsequent factor boundary is checked at its actual length.",
+      "clause": "prefixes",
+      "conclusion": "The prefix equalities characterize concatenation to T because the lengths of the successive products grow without bound.",
+      "definitions": "concat appends factors in order, and List.ofFn lists the initial letters of w up to that concatenation length.",
+      "dependencies": "The definition of concat appends f n after the first n factors. The target fixes w to ThueMorseNyldon.word.",
+      "hypotheses": "The concatenations are prefixes of the same word at offset zero. Nyldon factors have positive length.",
+      "nonvacuity": "Theorem 3 and Lemma 5 give the infinite limit for the explicit sequence, whose nested products give the required prefix equalities.",
+      "quantifiers": "Every natural factor count n is covered. The prefix is evaluated at every letter position below the total length.",
+      "scope_and_credit": "The first property of Theorem 3 specifies concatenation of the explicit witness, matching the general prefix requirement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conclusion covers the first factor, arbitrary later factors and the case of identical candidate sequences.",
+      "clause": "uniqueness",
+      "conclusion": "Each admissible pair agrees pointwise, which is the affirmative direction of at-most-one uniqueness.",
+      "definitions": "The same typeOne predicate encodes finite Nyldon membership, weak lexicographic order and the prefix condition.",
+      "dependencies": "Function extensionality identifies pointwise equality with f = g. The existence witness comes from Theorem 3.",
+      "hypotheses": "Both candidates must factor the identical one-sided Thue–Morse word from its initial letter.",
+      "nonvacuity": "Theorem 3 gives one admissible candidate in the paper, so the pairwise condition has mathematical content.",
+      "quantifiers": "Both sequences are universally quantified. Equality of their functions is equivalent to equality at every index.",
+      "scope_and_credit": "Kishi and coauthors leave uniqueness open in their introduction and establish existence. The archive credits the earlier general class II result to Fleischmann, Huch and Nowotka.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "960128c7f47a8df545c8608d21d4351a9842def4ae3cabf0a8ada2a98d3765e1",
+  "repository": "lean4human/L4H-20261210-031617-81B8-KishiThueMorseNyldonUniqueness",
+  "reviewer_operation": "site-review-sMvLjtWm3vC7X3vckNt4V7ib0O4QaXm5ra6dnuryfcQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The final paragraph of Section 1 is read with the first decomposition form in the preceding paragraph, the definitions in Section 2, and the three properties in Theorem 3. The frozen manuscript and Lean account for the fixed binary word, every finite Nyldon factor, weak order, all finite prefixes and equality of any two admissible sequences. Sections 3 and 4 give separate finite results. The other introductory research questions have distinct scopes.",
+  "source_digest": "882ce140462fe56c842af719a335f71c87500c1a5cc6d1826c4fc554d9c75c78",
+  "target_id": "proposition"
+}

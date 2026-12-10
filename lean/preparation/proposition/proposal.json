@@ -1,0 +1,115 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Order the binary alphabet by $a<b$ and use the induced lexicographic order on finite words, with a proper prefix preceding the word that extends it.",
+      "id": "alphabet-and-order",
+      "lean_fragment": "def ThueMorseNyldon.lexLE (u v : List Bool) : Prop :=\n  u = v ∨ List.Lex (fun a b => a = false ∧ b = true) u v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A Nyldon word is a nonempty finite word that cannot be written as a lexicographically nondecreasing concatenation of two or more shorter Nyldon words. In particular, each single letter is Nyldon.",
+      "id": "finite-nyldon",
+      "lean_fragment": "def ThueMorseNyldon.isNyldon (w : List Bool) : Prop :=\n  w ≠ [] ∧\n    ¬ ∃ parts : List (List Bool),\n      2 ≤ parts.length ∧ parts.flatten = w ∧\n        parts.Pairwise ThueMorseNyldon.lexLE ∧\n        ∀ p ∈ parts, ∃ _h : p.length < w.length, ThueMorseNyldon.isNyldon p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $T$ be the one-sided infinite Thue–Morse word starting with $a$, the limit of the finite words $T_0=a$ and $T_{k+1}=T_k\\overline{T_k}$, where the bar exchanges $a$ and $b$. Equivalently, its letter at zero-based index $n$ is $a$ when the binary digit sum of $n$ is even and $b$ when it is odd.",
+      "id": "thue-morse-word",
+      "lean_fragment": "def ThueMorseNyldon.word (n : ℕ) : Bool :=\n  (Nat.digits 2 n).sum % 2 == 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A type-(1) Nyldon factorization of $T$ is a sequence $(u_i)_{i\\ge 1}$ of finite Nyldon words",
+      "id": "factor-membership",
+      "lean_fragment": "def ThueMorseNyldon.typeOne (w : ℕ → Bool) (f : ℕ → List Bool) : Prop :=\n  (∀ n, ThueMorseNyldon.isNyldon (f n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$(u_i)_{i\\ge 1}$ of finite Nyldon words satisfying $u_i\\preceq u_{i+1}$ for all $i\\ge 1$",
+      "id": "factor-order",
+      "lean_fragment": "(∀ n, ThueMorseNyldon.lexLE (f n) (f (n + 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose infinite concatenation is $T$. This last condition means every finite concatenation $u_1\\cdots u_k$ equals the prefix of $T$ of the same length.",
+      "id": "prefixes",
+      "lean_fragment": "∀ n, let prefix := ThueMorseNyldon.concat f n\n       prefix = List.ofFn (fun i : Fin prefix.length => w i.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for any two type-(1) Nyldon factorizations $(u_i)_{i\\ge 1}$ and $(v_i)_{i\\ge 1}$ of the infinite Thue–Morse word $T$, one has $u_i=v_i$ for every $i\\ge 1$.",
+      "id": "uniqueness",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ f g : ℕ → List Bool,\n    ThueMorseNyldon.typeOne ThueMorseNyldon.word f →\n    ThueMorseNyldon.typeOne ThueMorseNyldon.word g →\n    f = g",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7d94fe3ca9d46e031511e5c6a3ea58979da2fc94",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition compares arbitrary pairs of such factor sequences using the finite Nyldon predicate, adjacent weak lexicographic comparison and the equalities of each finite concatenation with a prefix of the same word.",
+      "credit": "Kaisei Kishi, Kazuki Kai, Yuto Nakashima, Shunsuke Inenaga and Hideo Bannai give the explicit existence result in Theorem 3. The archive credits general class II uniqueness to Fleischmann, Huch and Nowotka, Theorietag 2023, Theorem 3.1, and records the TrureTuring declaration typeOne_unique for the general at-most-one assertion.",
+      "motivation": "Theorem 3 constructs an infinite nondecreasing sequence of finite Nyldon factors of the Thue–Morse word. The final paragraph of the introduction leaves the uniqueness of that type-(1) factorization open.",
+      "statement": "Prove that for any two type-(1) Nyldon factorizations $(u_i)_{i\\ge 1}$ and $(v_i)_{i\\ge 1}$ of the infinite Thue–Morse word $T$, one has $u_i=v_i$ for every $i\\ge 1$.",
+      "title": "Uniqueness of the type-(1) Nyldon factorization of the infinite Thue–Morse word"
+    },
+    "zh": {
+      "contribution": "冻结目标以有限 Nyldon 谓词、相邻因子的字典序非递减及每个有限拼接的前缀等式刻画第一类分解，断言任意两个这样的因子函数相等。",
+      "credit": "Kishi、Kai、Nakashima、Inenaga 和 Bannai 在定理 3 给出显式分解的存在性。档案将一般第 II 类唯一性归于 Fleischmann、Huch 和 Nowotka 在 Theorietag 2023 的定理 3.1，并登记 TrureTuring 的 typeOne_unique 对应一般的至多唯一性。",
+      "motivation": "定理 3 构造了一列按字典序非递减的有限 Nyldon 词，其无限拼接是 Thue–Morse 词。引言末段提出该第一类分解的唯一性。",
+      "statement": "证明无限 Thue–Morse 词 $T$ 的任意两个第一类 Nyldon 分解 $(u_i)_{i\\ge 1}$ 与 $(v_i)_{i\\ge 1}$ 逐项相等，即对每个 $i\\ge 1$ 均有 $u_i=v_i$。",
+      "title": "无限 Thue–Morse 词的第一类 Nyldon 分解唯一性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-031617-81B8-KishiThueMorseNyldonUniqueness",
+  "review_scope": {
+    "boundary_cases": "The empty finite concatenation is the empty prefix. Each factor has positive length, equality is allowed in the weak order, and a proper prefix precedes its extension.",
+    "correspondence": {
+      "conclusion": "The universally quantified implication concludes equality of the factor functions, equivalently equality of their values at every positive paper index.",
+      "correspondence": "The seven clauses pair literal excerpts from the frozen manuscript with literal Lean fragments. Subtracting one from the paper factor index gives its Lean index.",
+      "definitions": "Section 2 gives lexicographic order, finite Nyldon words and the Thue–Morse prefix limit. Lean uses weak list lexicographic order and the equivalent binary digit-parity stream.",
+      "hypotheses": "Both candidates consist of nonempty Nyldon factors in weakly nondecreasing lexicographic order, with each finite concatenation a prefix of the same Thue–Morse word.",
+      "reviewer": "site-review-sMvLjtWm3vC7X3vckNt4V7ib0O4QaXm5ra6dnuryfcQ",
+      "scope": "The target concerns the first decomposition form for the one-sided Thue–Morse word at its initial letter. The paper discusses a final infinite factor separately.",
+      "source_statement": "Section 1 on page 2 of arXiv:2507.23659v2 leaves uniqueness of the type-(1) factorization of the infinite Thue–Morse word unresolved in that paper."
+    },
+    "dependencies": "The frozen source imports Mathlib and defines the word and factor predicates locally. The written existence theorem and archived uniqueness credit give the literature context.",
+    "domains": "The fixed alphabet is binary with a preceding b. Factors are finite Boolean lists and the word and factor sequences are indexed by natural numbers.",
+    "nonvacuity": "Theorem 3 uses the explicit witness from Definition 1 and verifies factorization, nondecrease and Nyldon membership in Lemmas 5, 6 and 9.",
+    "preparer": "site-publication-7d94fe3ca9d46e031511e5c6a3ea58979da2fc94",
+    "reviewer": "site-review-sMvLjtWm3vC7X3vckNt4V7ib0O4QaXm5ra6dnuryfcQ",
+    "source_sha256": "882ce140462fe56c842af719a335f71c87500c1a5cc6d1826c4fc554d9c75c78",
+    "target_digest": "e62c0f39a5185f0de21901c8c6ab667f9bba483f0877d12f73211f331c666ec5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kaisei Kishi",
+      "Kazuki Kai",
+      "Yuto Nakashima",
+      "Shunsuke Inenaga",
+      "Hideo Bannai"
+    ],
+    "locator": "arXiv:2507.23659v2, §1, final paragraph, printed and PDF p. 2, “Our result gives a factorization in type-(1). However, we have not shown its uniqueness yet.” Theorem 3 on p. 7 proves existence.",
+    "path": "README.md",
+    "prior_credit": "Kishi, Kai, Nakashima, Inenaga and Bannai give an explicit type-(1) factorization in Theorem 3. The earlier Theorietag 2023 Theorem 3.1 of Fleischmann, Huch and Nowotka establishes uniqueness for class II on right-infinite words. TrureTuring records a Lean theorem for the at-most-one statement over finite totally ordered alphabets.",
+    "revision": "7d94fe3ca9d46e031511e5c6a3ea58979da2fc94",
+    "sha256": "882ce140462fe56c842af719a335f71c87500c1a5cc6d1826c4fc554d9c75c78"
+  },
+  "source_digest": "882ce140462fe56c842af719a335f71c87500c1a5cc6d1826c4fc554d9c75c78",
+  "sources": {
+    "README.md": {
+      "sha256": "882ce140462fe56c842af719a335f71c87500c1a5cc6d1826c4fc554d9c75c78"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Lexicographic order on finite words over the ordered alphabet false < true. -/\ndef ThueMorseNyldon.lexLE (u v : List Bool) : Prop :=\n  u = v ∨ List.Lex (fun a b => a = false ∧ b = true) u v\n\n/-- A nonempty word is Nyldon when it admits no sorted factorization into two\nor more shorter Nyldon words. -/\ndef ThueMorseNyldon.isNyldon (w : List Bool) : Prop :=\n  w ≠ [] ∧\n    ¬ ∃ parts : List (List Bool),\n      2 ≤ parts.length ∧ parts.flatten = w ∧\n        parts.Pairwise ThueMorseNyldon.lexLE ∧\n        ∀ p ∈ parts, ∃ _h : p.length < w.length, ThueMorseNyldon.isNyldon p\ntermination_by w.length\ndecreasing_by\n  simp_wf\n  assumption\n\n/-- The Thue–Morse word with a = false and b = true, indexed from zero. -/\ndef ThueMorseNyldon.word (n : ℕ) : Bool :=\n  (Nat.digits 2 n).sum % 2 == 1\n\ndef ThueMorseNyldon.concat (f : ℕ → List Bool) : ℕ → List Bool\n  | 0 => []\n  | n + 1 => ThueMorseNyldon.concat f n ++ f n\n\ndef ThueMorseNyldon.typeOne (w : ℕ → Bool) (f : ℕ → List Bool) : Prop :=\n  (∀ n, ThueMorseNyldon.isNyldon (f n)) ∧\n  (∀ n, ThueMorseNyldon.lexLE (f n) (f (n + 1))) ∧\n  ∀ n, let prefix := ThueMorseNyldon.concat f n\n       prefix = List.ofFn (fun i : Fin prefix.length => w i.val)\n\n/-- The uniqueness question in arXiv:2507.23659v2, p. 2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ f g : ℕ → List Bool,\n    ThueMorseNyldon.typeOne ThueMorseNyldon.word f →\n    ThueMorseNyldon.typeOne ThueMorseNyldon.word g →\n    f = g\n",
+    "state": "preparing",
+    "target_digest": "e62c0f39a5185f0de21901c8c6ab667f9bba483f0877d12f73211f331c666ec5"
+  },
+  "target_id": "proposition"
+}
