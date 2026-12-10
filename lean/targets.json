@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-031617-81B8-KishiThueMorseNyldonUniqueness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for any two type-(1) Nyldon factorizations $(u_i)_{i\\ge 1}$ and $(v_i)_{i\\ge 1}$ of the infinite Thue–Morse word $T$, one has $u_i=v_i$ for every $i\\ge 1$.",
+          "title": "Uniqueness of the type-(1) Nyldon factorization of the infinite Thue–Morse word",
+          "value": "Uniqueness identifies the explicit factorization in Theorem 3 as the only nondecreasing infinite sequence of finite Nyldon words whose concatenation is the Thue–Morse word."
+        },
+        "zh": {
+          "statement": "证明无限 Thue–Morse 词 $T$ 的任意两个第一类 Nyldon 分解 $(u_i)_{i\\ge 1}$ 与 $(v_i)_{i\\ge 1}$ 逐项相等，即对每个 $i\\ge 1$ 均有 $u_i=v_i$。",
+          "title": "无限 Thue–Morse 词的第一类 Nyldon 分解唯一性",
+          "value": "唯一性确定定理 3 的显式分解是无限 Thue–Morse 词唯一的由有限 Nyldon 词按字典序非递减拼接而成的无限分解。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kaisei Kishi",
+          "Kazuki Kai",
+          "Yuto Nakashima",
+          "Shunsuke Inenaga",
+          "Hideo Bannai"
+        ],
+        "locator": "arXiv:2507.23659v2, §1, final paragraph, printed and PDF p. 2, “Our result gives a factorization in type-(1). However, we have not shown its uniqueness yet.” Theorem 3 on p. 7 proves existence.",
+        "path": "README.md",
+        "prior_credit": "Kishi, Kai, Nakashima, Inenaga and Bannai give an explicit type-(1) factorization in Theorem 3. The earlier Theorietag 2023 Theorem 3.1 of Fleischmann, Huch and Nowotka establishes uniqueness for class II on right-infinite words. TrureTuring records a Lean theorem for the at-most-one statement over finite totally ordered alphabets.",
+        "revision": "7d94fe3ca9d46e031511e5c6a3ea58979da2fc94",
+        "sha256": "882ce140462fe56c842af719a335f71c87500c1a5cc6d1826c4fc554d9c75c78"
+      },
+      "state": "preparing",
+      "target_digest": "e62c0f39a5185f0de21901c8c6ab667f9bba483f0877d12f73211f331c666ec5"
+    }
+  }
 }
