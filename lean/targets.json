@@ -24,6 +24,30 @@
           "value": "唯一性确定定理 3 的显式分解是无限 Thue–Morse 词唯一的由有限 Nyldon 词按字典序非递减拼接而成的无限分解。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty finite concatenation is the empty prefix. Each factor has positive length, equality is allowed in the weak order, and a proper prefix precedes its extension.",
+        "correspondence": {
+          "conclusion": "The universally quantified implication concludes equality of the factor functions, equivalently equality of their values at every positive paper index.",
+          "correspondence": "The seven clauses pair literal excerpts from the frozen manuscript with literal Lean fragments. Subtracting one from the paper factor index gives its Lean index.",
+          "definitions": "Section 2 gives lexicographic order, finite Nyldon words and the Thue–Morse prefix limit. Lean uses weak list lexicographic order and the equivalent binary digit-parity stream.",
+          "hypotheses": "Both candidates consist of nonempty Nyldon factors in weakly nondecreasing lexicographic order, with each finite concatenation a prefix of the same Thue–Morse word.",
+          "reviewer": "site-review-sMvLjtWm3vC7X3vckNt4V7ib0O4QaXm5ra6dnuryfcQ",
+          "scope": "The target concerns the first decomposition form for the one-sided Thue–Morse word at its initial letter. The paper discusses a final infinite factor separately.",
+          "source_statement": "Section 1 on page 2 of arXiv:2507.23659v2 leaves uniqueness of the type-(1) factorization of the infinite Thue–Morse word unresolved in that paper."
+        },
+        "dependencies": "The frozen source imports Mathlib and defines the word and factor predicates locally. The written existence theorem and archived uniqueness credit give the literature context.",
+        "domains": "The fixed alphabet is binary with a preceding b. Factors are finite Boolean lists and the word and factor sequences are indexed by natural numbers.",
+        "evidence": {
+          "audit_sha256": "7ce3f390611a849239f99c2c1177118b4e64320442f54f8c2591294e61cf73c2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "960128c7f47a8df545c8608d21d4351a9842def4ae3cabf0a8ada2a98d3765e1"
+        },
+        "nonvacuity": "Theorem 3 uses the explicit witness from Definition 1 and verifies factorization, nondecrease and Nyldon membership in Lemmas 5, 6 and 9.",
+        "preparer": "site-publication-7d94fe3ca9d46e031511e5c6a3ea58979da2fc94",
+        "reviewer": "site-review-sMvLjtWm3vC7X3vckNt4V7ib0O4QaXm5ra6dnuryfcQ",
+        "source_sha256": "882ce140462fe56c842af719a335f71c87500c1a5cc6d1826c4fc554d9c75c78",
+        "target_digest": "e62c0f39a5185f0de21901c8c6ab667f9bba483f0877d12f73211f331c666ec5"
+      },
       "source": {
         "authors": [
           "Kaisei Kishi",
@@ -38,7 +62,7 @@
         "revision": "7d94fe3ca9d46e031511e5c6a3ea58979da2fc94",
         "sha256": "882ce140462fe56c842af719a335f71c87500c1a5cc6d1826c4fc554d9c75c78"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e62c0f39a5185f0de21901c8c6ab667f9bba483f0877d12f73211f331c666ec5"
     }
   }
