@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Identical words satisfy the equality disjunct. The empty list is a proper prefix of every nonempty list.",
+      "clause": "alphabet-and-order",
+      "conclusion": "The explicit equality disjunct extends strict lexicographic comparison to the weak comparison required for nondecreasing factors.",
+      "definitions": "The strict Boolean relation holds exactly when the first differing letter is false and the second is true. List lexicographic comparison also makes each proper prefix strictly smaller than its extension.",
+      "dependencies": "Lean uses the list lexicographic constructor and the Boolean encodings false for a and true for b.",
+      "hypotheses": "The alphabet order places the letter a before the letter b throughout the paper and both factors use this same order.",
+      "nonvacuity": "The definitions apply to both letters and permit the actual factor sequences exhibited by the authors.",
+      "quantifiers": "Every comparison is between two finite words over the same two-letter alphabet.",
+      "scope_and_credit": "The order is the one in the preliminaries of the Kishi paper on printed page three. It supplies the ordering convention for the uniqueness question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word is excluded. A single letter is Nyldon because it cannot be assembled from two shorter nonempty words.",
+      "clause": "finite-nyldon",
+      "conclusion": "A nonempty word is Nyldon exactly when every candidate ordered factorization of the specified kind fails.",
+      "definitions": "The recursive occurrences are restricted by strict length decrease. List flattening is ordinary concatenation, and pairwise weak ordering agrees with adjacent weak ordering by transitivity.",
+      "dependencies": "The definition uses well-founded recursion on list length. The shortening witness at each recursive call supplies the termination argument.",
+      "hypotheses": "Any excluded candidate must concatenate to the given word, be ordered, and consist entirely of shorter Nyldon words.",
+      "nonvacuity": "The letters already give instances of the finite predicate and are the first two factors of the explicit sequence.",
+      "quantifiers": "The predicate ranges over finite words and excludes every list of at least two shorter Nyldon factors satisfying the stated conditions.",
+      "scope_and_credit": "The paper states this recursive finite-word definition on page three and attributes the Nyldon concept to Grinberg.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero has even digit sum, so the initial Boolean value is false, representing a.",
+      "clause": "thue-morse-word",
+      "conclusion": "The two constructions give the same infinite stream, since their prefixes of every power-of-two length agree.",
+      "definitions": "The parity of the binary digit sum gives the recursive prefix construction. In the second half of each block, a new leading one toggles that parity relative to the first half.",
+      "dependencies": "The correspondence uses binary digits of natural numbers and the exchange of the two Boolean letters under a parity flip.",
+      "hypotheses": "The initial block is the single letter a and the recursion appends the letterwise complement of the previous block.",
+      "nonvacuity": "Every index belongs to a power-of-two prefix and its digit sum gives a definite letter.",
+      "quantifiers": "The word supplies a Boolean letter at every natural index, including zero.",
+      "scope_and_credit": "The finite blocks, morphism and prefix limit are defined on printed page four of the fixed Kishi preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At Lean index zero the clause applies to the paper's first factor. An empty factor is excluded at any index.",
+      "clause": "factor-membership",
+      "conclusion": "Membership gives a finite Nyldon factor at each position, including the initial position.",
+      "definitions": "Each value of the factor function is a finite Boolean list and satisfies the recursively defined Nyldon predicate.",
+      "dependencies": "This condition uses the finite Nyldon predicate and the index shift between the paper and Lean.",
+      "hypotheses": "The premise applies to each candidate sequence individually at every index.",
+      "nonvacuity": "Lemma Nine gives Nyldon membership of every term of the exhibited sequence.",
+      "quantifiers": "Every factor index of each candidate is covered by the membership condition.",
+      "scope_and_credit": "This is the third property of Kishi and coauthors' Theorem Three when applied to their explicit witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Comparison begins between the first two factors, and equal adjacent factors are allowed.",
+      "clause": "factor-order",
+      "conclusion": "Transitivity of the weak order gives global nondecrease along each sequence.",
+      "definitions": "The weak lexicographic relation is determined by strict comparison or equality over the fixed ordered alphabet.",
+      "dependencies": "The relation is the locally defined weak list order and agrees with the paper's relation on finite words.",
+      "hypotheses": "The two factor sequences separately satisfy adjacent nondecrease at every index.",
+      "nonvacuity": "Lemma Six proves the required nondecrease for the explicit factorization in the paper.",
+      "quantifiers": "Adjacent factor comparisons are required at every natural index for each candidate.",
+      "scope_and_credit": "This is the second property of Theorem Three, whose written proof uses Lemma Six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero factors give the empty prefix. Nonempty factors force strict growth of the lengths at each subsequent step.",
+      "clause": "prefixes",
+      "conclusion": "Prefix agreement and unbounded concatenation length characterize equality of the infinite concatenation with the specified word.",
+      "definitions": "The recursive concatenation appends the successive finite factors. The finite index type then enumerates exactly the positions of the resulting length.",
+      "dependencies": "The prefix list uses index zero as its starting position and includes all positions strictly below the partial concatenation length.",
+      "hypotheses": "All factors are nonempty, and each partial concatenation agrees with the prescribed infinite word at every position it reaches.",
+      "nonvacuity": "Lemma Five supplies prefix coverage for the concrete witness in Theorem Three.",
+      "quantifiers": "The premise covers every finite number of initial factors, at the same starting position for both streams.",
+      "scope_and_credit": "This obligation corresponds to the first property of Theorem Three and the paper's limit of the finite concatenations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first factor is included via index zero. The implication allows any pair satisfying the three conditions, including two descriptions of the same sequence.",
+      "clause": "uniqueness",
+      "conclusion": "Function equality gives pointwise equality at every factor position, and pointwise equality conversely yields equality by function extensionality.",
+      "definitions": "Both hypotheses use the same locally defined first type predicate instantiated at the same infinite Thue–Morse word.",
+      "dependencies": "Only the three local conditions occur in the target. The fixed uniqueness declaration specializes to the Boolean alphabet and common offset zero.",
+      "hypotheses": "Each candidate must satisfy Nyldon membership, nondecrease and full prefix agreement before the equality is asserted.",
+      "nonvacuity": "The explicit factorization of Theorem Three supplies an instance of both premises in the literature.",
+      "quantifiers": "The universal quantifiers cover any two factor functions of natural numbers into finite Boolean lists.",
+      "scope_and_credit": "Kishi and coauthors pose this uniqueness question on page two. The earlier Theorietag result and the fixed Trureturing declaration cover the at-most-one direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2b7a3b159552ba654bbea37b65b28f4ff2714be6c70002435950ee76eada94b3",
+  "repository": "lean4human/L4H-20261210-031617-81B8-KishiThueMorseNyldonUniqueness",
+  "reviewer_operation": "site-review-slXGBHdQs4GBohRu7-xo_aOsydmdPOM23IbKDeh_gNA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The introduction requests uniqueness for the first type of factorization of the specified infinite Thue–Morse word. The preliminaries give the finite word order and Nyldon predicate, and define the prefix limit. Theorem Three records the three defining properties by exhibiting a sequence. The seven anchors capture those properties for each arbitrary candidate and the equality of the candidates at all indices. The revision only changes a bound name in the prefix fragment and removes the no-op tactic reported by the earlier CI.",
+  "source_digest": "aa5f5cc22eb0c2eaf0f908a28fdfa3b9e7fbe04e1f359c486d366dd10e794a44",
+  "target_id": "proposition"
+}

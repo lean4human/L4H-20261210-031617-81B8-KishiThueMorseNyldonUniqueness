@@ -24,6 +24,30 @@
           "value": "唯一性确定定理 3 的显式分解是无限 Thue–Morse 词唯一的由有限 Nyldon 词按字典序非递减拼接而成的无限分解。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty partial concatenation matches the empty prefix. Each individual factor is nonempty, a proper prefix is lexicographically smaller than its extension, and adjacent factors can be equal.",
+        "correspondence": {
+          "conclusion": "The factor functions are equal, which by function extensionality expresses equality at every one-based factor index of the source statement.",
+          "correspondence": "The seven literal anchors cover the alphabet, order, factor predicate, infinite word, and all assumptions and conclusions. The transition from a one-based index to a natural index subtracts one.",
+          "definitions": "The preliminaries define the lexicographic order, finite Nyldon words and the finite block limit. The Lean digit parity stream equals that limit because adding the leading binary digit in the second half of a block flips the parity.",
+          "hypotheses": "For each of two candidate sequences, every factor is Nyldon, successive factors are lexicographically nondecreasing, and every finite concatenation equals the prefix of the same word with that length.",
+          "reviewer": "site-review-slXGBHdQs4GBohRu7-xo_aOsydmdPOM23IbKDeh_gNA",
+          "scope": "Both factorizations start at the first letter of the same specified one-sided word and have infinitely many finite factors. The premises express the three properties of the first type used in Theorem Three.",
+          "source_statement": "The closing paragraph of the first section on page two of the fixed Kishi preprint identifies uniqueness of the infinite Thue–Morse word's first type of factorization as the outstanding question."
+        },
+        "dependencies": "The frozen proposition uses Mathlib and local definitions. The prior written result and the corresponding fixed Trureturing theorem supply the uniqueness evidence. The existence theorem establishes nonvacuity in the literature.",
+        "domains": "The alphabet consists of the two letters represented by Boolean false and true. Finite words are Boolean lists and all stream positions and factor indices are natural numbers.",
+        "evidence": {
+          "audit_sha256": "873dc9f552fcc451b60e30b89c41b6514b9bdd52607b30d552b6d134f800ef6b",
+          "owner_pull_request": 2,
+          "proposal_sha256": "2b7a3b159552ba654bbea37b65b28f4ff2714be6c70002435950ee76eada94b3"
+        },
+        "nonvacuity": "Theorem Three gives one explicit factorization from Definition One. Its finite prefix coverage, weak nondecrease and Nyldon membership follow from Lemmas Five, Six and Nine.",
+        "preparer": "site-publication-7c31d07eced1369db8725108abd0a31eb92cd67e",
+        "reviewer": "site-review-slXGBHdQs4GBohRu7-xo_aOsydmdPOM23IbKDeh_gNA",
+        "source_sha256": "aa5f5cc22eb0c2eaf0f908a28fdfa3b9e7fbe04e1f359c486d366dd10e794a44",
+        "target_digest": "3b74f5d7d344d5fb8aae878da31eca14137ad0cec0ad0b03844bf7faa0d72ada"
+      },
       "source": {
         "authors": [
           "Kaisei Kishi",
@@ -38,7 +62,7 @@
         "revision": "7c31d07eced1369db8725108abd0a31eb92cd67e",
         "sha256": "aa5f5cc22eb0c2eaf0f908a28fdfa3b9e7fbe04e1f359c486d366dd10e794a44"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3b74f5d7d344d5fb8aae878da31eca14137ad0cec0ad0b03844bf7faa0d72ada"
     }
   }
