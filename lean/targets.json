@@ -35,11 +35,11 @@
         "locator": "arXiv:2507.23659v2, §1, final paragraph, printed and PDF p. 2, “Our result gives a factorization in type-(1). However, we have not shown its uniqueness yet.” Theorem 3 on p. 7 proves existence.",
         "path": "README.md",
         "prior_credit": "Kishi, Kai, Nakashima, Inenaga and Bannai give an explicit type-(1) factorization in Theorem 3. The earlier Theorietag 2023 Theorem 3.1 of Fleischmann, Huch and Nowotka establishes uniqueness for class II on right-infinite words. TrureTuring records a Lean theorem for the at-most-one statement over finite totally ordered alphabets.",
-        "revision": "7d94fe3ca9d46e031511e5c6a3ea58979da2fc94",
-        "sha256": "882ce140462fe56c842af719a335f71c87500c1a5cc6d1826c4fc554d9c75c78"
+        "revision": "7c31d07eced1369db8725108abd0a31eb92cd67e",
+        "sha256": "aa5f5cc22eb0c2eaf0f908a28fdfa3b9e7fbe04e1f359c486d366dd10e794a44"
       },
       "state": "preparing",
-      "target_digest": "e62c0f39a5185f0de21901c8c6ab667f9bba483f0877d12f73211f331c666ec5"
+      "target_digest": "3b74f5d7d344d5fb8aae878da31eca14137ad0cec0ad0b03844bf7faa0d72ada"
     }
   }
 }
