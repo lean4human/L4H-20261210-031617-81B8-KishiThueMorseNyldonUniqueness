@@ -14,7 +14,6 @@ def ThueMorseNyldon.isNyldon (w : List Bool) : Prop :=
         ∀ p ∈ parts, ∃ _h : p.length < w.length, ThueMorseNyldon.isNyldon p
 termination_by w.length
 decreasing_by
-  simp_wf
   assumption
 
 /-- The Thue–Morse word with a = false and b = true, indexed from zero. -/
@@ -28,8 +27,8 @@ def ThueMorseNyldon.concat (f : ℕ → List Bool) : ℕ → List Bool
 def ThueMorseNyldon.typeOne (w : ℕ → Bool) (f : ℕ → List Bool) : Prop :=
   (∀ n, ThueMorseNyldon.isNyldon (f n)) ∧
   (∀ n, ThueMorseNyldon.lexLE (f n) (f (n + 1))) ∧
-  ∀ n, let prefix := ThueMorseNyldon.concat f n
-       prefix = List.ofFn (fun i : Fin prefix.length => w i.val)
+  ∀ n, let initial := ThueMorseNyldon.concat f n
+       initial = List.ofFn (fun i : Fin initial.length => w i.val)
 
 /-- The uniqueness question in arXiv:2507.23659v2, p. 2. -/
 def wishpool_target_prop : Prop :=
